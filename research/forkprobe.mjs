@@ -1,0 +1,6 @@
+import { fork, ROUTER, USDG, WETH, accounts } from '../test/fork.mjs'; import { parseAbi } from 'viem';
+let t = Date.now(); const lap = (m) => { console.log(m, Date.now() - t, 'ms'); t = Date.now(); };
+const c = await fork({ port: 8702 }); lap('up'); await c.raw('anvil_setBalance', [accounts[0].address, '0x' + (10n ** 23n).toString(16)]); await c.raw('anvil_setCode', [accounts[0].address, '0x']); lap('set');
+const z = await c.deploy('Zenyx', 'Zenyx', [accounts[0].address, accounts[0].address, 500]); lap('deploy ' + z);
+for (const e of [1n, 5n, 20n]) { const r = await c.send(ROUTER, parseAbi(['function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) p) payable returns (uint256)']), 'exactInputSingle', [{ tokenIn: WETH, tokenOut: USDG, fee: 100, recipient: accounts[0].address, amountIn: e * 10n ** 18n, amountOutMinimum: 0n, sqrtPriceLimitX96: 0n }], { value: e * 10n ** 18n }); lap(`swap ${e} ${r.status} gas ${r.gasUsed} price ${BigInt((await c.raw('eth_call', [{ to: '0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca', data: '0x3850c7bd' }, 'latest'])).slice(0, 66))}`); }
+c.stop(); process.exit(0);

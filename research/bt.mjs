@@ -1,0 +1,7 @@
+import { backtest } from '../src/backtest.js'; import { Rpc } from '../src/rpc.js'; import { CHAIN } from '../src/const.js'; import { writeFileSync } from 'node:fs';
+const rpc = new Rpc(CHAIN.rpc, { gapMs: 120 }); const t = Date.now();
+const r = await backtest({ rpc, blocks: Number(process.argv[2] || 1500), warm: 5000, end: Number(process.argv[3]) || null, on: (e) => console.log(e.type === 'prey' ? `prey ${e.block} real $${e.usd.toFixed(3)} guess $${e.guess.toFixed(3)} v${e.kinds} left@+2 $${e.left.toFixed(3)} rival ${e.taker === null ? '-' : '$' + e.taker.toFixed(3)}` : JSON.stringify(e)) });
+const { seen, rivals, ...s } = r; console.log(s, 'secs', (Date.now() - t) / 1000, 'rpc', rpc.calls, rpc.limited);
+for (const o of rivals.filter((o) => o.usd > 0.03)) console.log('rival', o.block, '$' + o.usd.toFixed(3), o.hash.slice(0, 12), 'pools', o.pools.length, seen.some((x) => x.block < o.block && x.block >= o.block - 3 && x.pools.some((p) => o.pools.includes(p))) ? 'SEEN' : '');
+const later = rivals.filter((o) => o.usd > 0.05); console.log('rival loops >$0.05:', later.length, '$' + later.reduce((a, o) => a + o.usd, 0).toFixed(2), 'seen by zenyx beforehand:', later.filter((o) => seen.some((x) => x.block < o.block && x.block >= o.block - 3 && x.pools.some((p) => o.pools.includes(p)))).length);
+writeFileSync('research/bt.json', JSON.stringify(r, (k, v) => (typeof v === 'bigint' ? String(v) : v)));

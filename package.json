@@ -1,0 +1,59 @@
+{
+  "name": "@zenyx/cli",
+  "version": "0.1.2",
+  "description": "Flash arbitrage hunter for Robinhood Chain, played from your terminal. Finds price gaps, rehearses them, strikes in one transaction. On paper by default.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "zenyx": "bin/zenyx.js"
+  },
+  "exports": {
+    ".": "./src/hunter.js",
+    "./den": "./src/den.js",
+    "./engine": "./src/engine.js",
+    "./const": "./src/const.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "dashboard",
+    "media",
+    "contracts/Zenyx.sol"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "arbitrage",
+    "flash-loan",
+    "uniswap",
+    "robinhood-chain",
+    "mev",
+    "cli",
+    "ascii",
+    "dashboard"
+  ],
+  "scripts": {
+    "build:engine": "node tools/forge.mjs build && node tools/artifact.mjs",
+    "test": "node --test --test-reporter=spec \"test/*.test.mjs\"",
+    "prepublishOnly": "npm test",
+    "dashboard:build": "cd web && npx vite build -c vite.dashboard.js",
+    "vendor": "node tools/vendor.mjs"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "^1.7.1",
+    "@foundry-rs/forge": "^1.7.1",
+    "viem": "^2.58.15"
+  },
+  "homepage": "https://github.com/zenyx-sbs/zenyx-sbs#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zenyx-sbs/zenyx-sbs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zenyx-sbs/zenyx-sbs/issues"
+  }
+}

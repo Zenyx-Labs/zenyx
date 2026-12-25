@@ -1,0 +1,3 @@
+import { study } from '../src/study.js'; import { Rpc } from '../src/rpc.js'; import { CHAIN } from '../src/const.js'; import { writeFileSync } from 'node:fs';
+const t = Date.now(); const r = await study({ rpc: new Rpc(CHAIN.rpc, { gapMs: 250 }), blocks: Number(process.argv[2] || 36000) }); writeFileSync('research/study.json', JSON.stringify(r));
+const { prey, ...s } = r; console.log(JSON.stringify(s), (Date.now() - t) / 1000, 's'); for (const p of [...prey].sort((a, b) => b.usd - a.usd).slice(0, 10)) console.log(p.block, 'v' + p.kinds, p.at.map((x) => x.toFixed(3)).join(' -> '), 'bid', p.bid && (p.bid.tipWei / 1e9).toFixed(3));

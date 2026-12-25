@@ -1,0 +1,27 @@
+node_modules
+out
+cache
+web/dist
+research/*.json
+research/*.log
+test/.cache.json
+.env*
+.vercel
+*.log
+web/data
+
+# the website and its server are kept elsewhere
+/WEBSITE.md
+/api/
+/deploy/
+/vercel.json
+/tools/panel.mjs
+/test/panel.test.mjs
+/web/*
+!/web/dashboard/
+!/web/package.json
+!/web/package-lock.json
+!/web/vite.dashboard.js
+!/web/src/
+/web/src/*
+!/web/src/ascii-field.js

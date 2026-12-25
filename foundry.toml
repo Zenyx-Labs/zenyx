@@ -1,0 +1,12 @@
+[profile.default]
+src = "contracts"
+test = "test/contracts"
+out = "out"
+libs = ["lib"]
+solc = "0.8.28"
+optimizer = true
+optimizer_runs = 2000
+via_ir = true
+evm_version = "cancun"
+bytecode_hash = "none"
+cbor_metadata = false
