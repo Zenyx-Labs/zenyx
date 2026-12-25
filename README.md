@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zenyx-sbs/zenyx-sbs/main/media/start.gif" width="800" alt="The Zenyx start screen: a chrome letter Z spins together out of fragments, then the menu opens and a turning globe of dots flows into a knot, a sheet and a spiral">
+  <img src="https://raw.githubusercontent.com/Zenyx-Labs/zenyx/main/media/start.gif" width="800" alt="The Zenyx start screen: a chrome letter Z spins together out of fragments, then the menu opens and a turning globe of dots flows into a knot, a sheet and a spiral">
 </p>
 
 <h1 align="center">Zenyx</h1>
@@ -10,7 +10,7 @@
   <a href="https://www.npmjs.com/package/@zenyx/cli"><img src="https://img.shields.io/npm/v/%40zenyx%2Fcli?style=flat-square&color=8c4450&labelColor=0a0708" alt="npm version"></a>
   <img src="https://img.shields.io/badge/node-22%2B-8c4450?style=flat-square&labelColor=0a0708" alt="Node 22 or newer">
   <img src="https://img.shields.io/badge/license-MIT-8c4450?style=flat-square&labelColor=0a0708" alt="MIT license">
-  <a href="https://github.com/zenyx-sbs/zenyx-sbs/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributors-welcome-8c4450?style=flat-square&labelColor=0a0708" alt="Contributors welcome"></a>
+  <a href="https://github.com/Zenyx-Labs/zenyx/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributors-welcome-8c4450?style=flat-square&labelColor=0a0708" alt="Contributors welcome"></a>
   <a href="https://x.com/zenyx_sbs"><img src="https://img.shields.io/badge/follow-%40zenyx__sbs-8c4450?style=flat-square&labelColor=0a0708" alt="Zenyx on X"></a>
 </p>
 
@@ -59,7 +59,7 @@ The first start asks three things: which node to listen to, how bold to be, and 
 zenyx dashboard
 ```
 
-<img src="https://raw.githubusercontent.com/zenyx-sbs/zenyx-sbs/main/media/dashboard.webp" width="800" alt="The Zenyx dashboard on the real chain: a turning globe of tokens and pools, the gaps other hunters closed, a live feed, and the four steps to go live">
+<img src="https://raw.githubusercontent.com/Zenyx-Labs/zenyx/main/media/dashboard.webp" width="800" alt="The Zenyx dashboard on the real chain: a turning globe of tokens and pools, the gaps other hunters closed, a live feed, and the four steps to go live">
 
 The page opens on the real chain. Every swap runs along its pool on the globe, a closed gap lights up as the loop it was, and the last ten minutes are filled in right away.
 
@@ -135,8 +135,8 @@ Good places to begin:
 | **Words** | Guides, examples, and explanations a newcomer can follow |
 | **Testing** | Running it on Linux, macOS and unusual terminals, and telling us what breaks |
 
-1. Read [CONTRIBUTING](https://github.com/zenyx-sbs/zenyx-sbs/blob/main/CONTRIBUTING.md). It takes you from a clone to a passing test run.
-2. Pick something above, or [open an issue](https://github.com/zenyx-sbs/zenyx-sbs/issues) with your own idea.
+1. Read [CONTRIBUTING](https://github.com/Zenyx-Labs/zenyx/blob/main/CONTRIBUTING.md). It takes you from a clone to a passing test run.
+2. Pick something above, or [open an issue](https://github.com/Zenyx-Labs/zenyx/issues) with your own idea.
 3. Send a pull request. Small ones are perfect.
 
 Thank you for being here. Let's build it together.

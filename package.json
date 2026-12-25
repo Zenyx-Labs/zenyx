@@ -45,15 +45,15 @@
     "@foundry-rs/forge": "^1.7.1",
     "viem": "^2.58.15"
   },
-  "homepage": "https://github.com/zenyx-sbs/zenyx-sbs#readme",
+  "homepage": "https://github.com/Zenyx-Labs/zenyx#readme",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zenyx-sbs/zenyx-sbs.git"
+    "url": "git+https://github.com/Zenyx-Labs/zenyx.git"
   },
   "bugs": {
-    "url": "https://github.com/zenyx-sbs/zenyx-sbs/issues"
+    "url": "https://github.com/Zenyx-Labs/zenyx/issues"
   }
 }

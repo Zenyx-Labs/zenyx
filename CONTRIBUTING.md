@@ -9,8 +9,8 @@ Please write issues, pull requests and code comments in English, so that everyon
 You need Git and Node 22 or newer.
 
 ```sh
-git clone https://github.com/zenyx-sbs/zenyx-sbs.git
-cd zenyx-sbs
+git clone https://github.com/Zenyx-Labs/zenyx.git
+cd zenyx
 npm install --ignore-scripts
 npm run build:engine
 npm test
