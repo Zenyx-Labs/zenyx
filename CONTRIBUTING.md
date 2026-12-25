@@ -11,13 +11,13 @@ You need Git and Node 22 or newer.
 ```sh
 git clone https://github.com/zenyx-sbs/zenyx-sbs.git
 cd zenyx-sbs
-npm install
+npm install --ignore-scripts
 npm run build:engine
 npm test
 node bin/zenyx.js
 ```
 
-`build:engine` compiles the contract. The tests run on a private chain on your own computer with the real Uniswap bytecode, which is downloaded once. They never touch real money.
+`--ignore-scripts` is needed on Windows and fine everywhere. `build:engine` compiles the contract. The tests run on a private chain on your own computer with the real Uniswap bytecode, which is downloaded once. They never touch real money.
 
 ## Find your way
 
@@ -31,7 +31,7 @@ node bin/zenyx.js
 | `test` | Everything that must keep working |
 | `research` | Scripts that measured the chain |
 
-To change the dashboard, run `npm install --prefix web` once and `npm run dashboard:build` after each change. The built files in `dashboard` belong in your pull request.
+To change the dashboard, run `npm install --prefix web --ignore-scripts` once and `npm run dashboard:build` after each change. The built files in `dashboard` belong in your pull request.
 
 ## Send a change
 
